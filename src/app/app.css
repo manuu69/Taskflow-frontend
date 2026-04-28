@@ -1,0 +1,22 @@
+/* Esto afecta a toda la página */
+body {
+  margin: 0;
+  padding: 20px; /* Margen de seguridad en móviles y pantallas pequeñas */
+  background-color: #f4f7f6; /* Un gris muy clarito para que resalten las tarjetas */
+  display: flex;
+  justify-content: center; /* Centra todo el contenido horizontalmente */
+  font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+/* Este es el "folio" donde vive tu App */
+app-root {
+  display: block;
+  max-width: 900px; /* Para que en pantallas gigantes no se estire infinito */
+  width: 100%;
+  margin: 0 auto; /* Centrado extra */
+  background: white;
+  padding: 40px; /* Espacio interno para que el texto no toque los bordes */
+  border-radius: 15px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+  min-height: 90vh; /* Para que siempre tenga un tamaño elegante */
+}

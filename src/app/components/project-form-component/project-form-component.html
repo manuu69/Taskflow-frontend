@@ -1,0 +1,30 @@
+<div class="form-container">
+  <h2>{{ isEditMode ? 'Editar Proyecto' : 'Nuevo Proyecto' }}</h2>
+
+  <form [formGroup]="projectForm" (ngSubmit)="onSubmit()">
+    <div class="form-group">
+      <label>Nombre del Proyecto</label>
+      <input formControlName="name" placeholder="Ej: Rediseño Web">
+      @if (projectForm.get('name')?.invalid && projectForm.get('name')?.touched) {
+        <small class="error">El nombre es obligatorio (mín. 3 caracteres)</small>
+      }
+    </div>
+
+    <div class="form-group">
+  <label>Código del Proyecto</label>
+  <input formControlName="code" placeholder="Ej: PRJ-001">
+</div>
+
+    <div class="form-group">
+      <label>Descripción</label>
+      <textarea formControlName="description" rows="4"></textarea>
+    </div>
+
+    <div class="buttons">
+      <button type="button" class="btn-cancel" (click)="goBack()">Cancelar</button>
+      <button type="submit" [disabled]="projectForm.invalid" class="btn-save">
+        {{ isEditMode ? 'Actualizar' : 'Crear Proyecto' }}
+      </button>
+    </div>
+  </form>
+</div>

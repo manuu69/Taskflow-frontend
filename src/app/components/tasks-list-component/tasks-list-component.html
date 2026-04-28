@@ -1,0 +1,51 @@
+<div class="container">
+  <div class="header-section">
+    <h1>Todas las Tareas</h1>
+    <div class="search-box">
+      <input type="text" [(ngModel)]="searchTerm" placeholder="Buscar tarea...">
+    </div>
+  </div>
+
+  <div class="tasks-table-container">
+    <table class="modern-table">
+      <thead>
+        <tr>
+          <th>Tarea</th>
+          <th>Proyecto</th>
+          <th>Estado</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (t of filteredTasks; track t.id) {
+          <tr>
+            <td>
+              <div class="task-info">
+                <span class="task-title">{{ t.title }}</span>
+                <span class="task-desc">{{ t.description || 'Sin descripción' }}</span>
+              </div>
+            </td>
+            <td><span class="project-tag">#{{ t.project?.code }}</span></td>
+            <td>
+              <span class="status-badge" [ngClass]="{
+                'done': t.status === 'DONE',
+                'inprogress': t.status === 'IN_PROGRESS',
+                'todo': t.status === 'PENDING' || t.status === 'TO_DO'
+              }">
+                {{ t.status }}
+              </span>
+            </td>
+            <td>
+              <button (click)="editTask(t.id!)" class="btn-icon">✏️</button>
+              <button (click)="deleteTask(t.id!)" class="btn-icon delete">🗑️</button>
+            </td>
+          </tr>
+        } @empty {
+          <tr>
+            <td colspan="4" class="empty-row">No se encontraron tareas.</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</div>

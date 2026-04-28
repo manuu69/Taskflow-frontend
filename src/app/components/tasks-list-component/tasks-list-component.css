@@ -1,0 +1,36 @@
+.container { max-width: 1100px; margin: 40px auto; padding: 0 20px; }
+
+.header-section { 
+  display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; 
+}
+
+.search-box input {
+  padding: 10px 15px; border-radius: 20px; border: 1px solid #ddd; width: 250px; outline: none;
+}
+
+.tasks-table-container {
+  background: white; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); overflow: hidden;
+}
+
+.modern-table { width: 100%; border-collapse: collapse; text-align: left; }
+
+.modern-table th { background: #f8fafc; padding: 15px; color: #64748b; font-size: 0.8rem; text-transform: uppercase; }
+
+.modern-table td { padding: 15px; border-top: 1px solid #f1f5f9; }
+
+.task-title { display: block; font-weight: 600; color: #1e293b; }
+.task-desc { font-size: 0.8rem; color: #94a3b8; }
+
+.project-tag { background: #f1f5f9; padding: 4px 8px; border-radius: 5px; font-size: 0.8rem; color: #475569; }
+
+/* Reutiliza tus clases de status-badge, done, inprogress y todo aquí también */
+.status-badge { 
+  padding: 5px 10px; border-radius: 6px; font-size: 0.7rem; font-weight: bold; color: white; display: inline-block;
+}
+.done { background: #10b981; }
+.inprogress { background: #fbbf24; color: #1e293b; }
+.todo { background: #3b82f6; }
+
+.btn-icon { background: none; border: none; cursor: pointer; font-size: 1.1rem; padding: 5px; transition: 0.2s; }
+.btn-icon:hover { transform: scale(1.2); }
+.btn-icon.delete:hover { filter: hue-rotate(150deg); }

@@ -1,0 +1,26 @@
+<h1>DragonBall Page</h1>
+<hr />
+
+<section class="row">
+  <div class="col-12 col-sm-6">
+    <h3>Agregar:</h3>
+    <input [(ngModel)]="name" type="text" class="form-control" placeholder="Nombre" />
+    <input [(ngModel)]="power" type="number" class="form-control mt-2" placeholder="Poder" />
+
+    <button (click)="addDragonBallCharacter(name, power)" class="mt-2 btn btn-primary">
+      Agregar
+    </button>
+  </div>
+
+  <div class="col-12 col-sm-6">
+    <h3>Listado</h3>
+    <ol>
+        @for (character of characters(); track character.id) {
+            @if (character.power > 14000) {
+                <li>{{ character.name }} - <strong>{{ character.power }}</strong></li>
+            }
+        }
+      
+    </ol>
+  </div>
+</section>

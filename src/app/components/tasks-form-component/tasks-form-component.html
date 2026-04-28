@@ -1,0 +1,51 @@
+<div class="form-container">
+  <h2>{{ isEditMode ? 'Editar Tarea' : 'Nueva Tarea' }}</h2>
+
+  <form [formGroup]="taskForm" (ngSubmit)="onSubmit()">
+    <div class="form-group">
+      <label>Nombre de la Tarea</label>
+      <input formControlName="title" placeholder="Ej: Rediseño Web">
+      @if (taskForm.get('title')?.invalid && taskForm.get('title')?.touched) {
+        <small class="error">El titulo es obligatorio (mín. 3 caracteres)</small>
+      }
+    </div>
+
+    <div class="form-group">
+      <label>Estado de la tarea</label>
+      <select formControlName="status" class="status-select">
+        <option value="PENDING">Pendiente (To Do)</option>
+        <option value="IN_PROGRESS">En Progreso</option>
+        <option value="DONE">Completada</option>
+      </select>
+  
+      @if (taskForm.get('status')?.invalid && taskForm.get('status')?.touched) {
+        <small class="error">El estado es obligatorio</small>
+      }
+    </div>
+
+    <div class="form-group">
+  <label>Asignar a Proyecto</label>
+  <select formControlName="projectId" class="status-select">
+    <option [ngValue]="null" disabled>Selecciona un proyecto</option>
+    @for (p of projects; track p.id) {
+      <option [value]="p.id">{{ p.name }} ({{ p.code }})</option>
+    }
+  </select>
+  @if (taskForm.get('projectId')?.invalid && taskForm.get('projectId')?.touched) {
+    <small class="error">Debes elegir un proyecto</small>
+  }
+</div>
+
+    <div class="form-group">
+      <label>Descripción</label>
+      <textarea formControlName="description" rows="4"></textarea>
+    </div>
+
+    <div class="buttons">
+      <button type="button" class="btn-cancel" (click)="goBack()">Cancelar</button>
+      <button type="submit" [disabled]="taskForm.invalid" class="btn-save">
+        {{ isEditMode ? 'Actualizar' : 'Crear Proyecto' }}
+      </button>
+    </div>
+  </form>
+</div>

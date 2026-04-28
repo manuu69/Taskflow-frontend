@@ -1,0 +1,9 @@
+<h3>Listado</h3>
+    <ol>
+        @for (character of characters(); track character.id) {
+            @if (character.power > 14000) {
+                <li>{{ character.name }} - <strong>{{ character.power }}</strong></li>
+            }
+        }
+      
+    </ol>

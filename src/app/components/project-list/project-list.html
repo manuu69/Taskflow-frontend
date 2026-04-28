@@ -1,0 +1,26 @@
+<div class="container">
+  <div class="header-section">
+    <h1>Mis Proyectos</h1>
+    <button class="btn-add" (click)="createProject()">
+      <span>+</span> Nuevo Proyecto
+    </button>
+  </div>
+
+  <div class="project-grid">
+    @for (p of projects; track p.id) {
+      <div class="project-card">
+        <div class="card-content">
+          <h3>{{ p.name }}</h3>
+          <p class="description">{{ p.description }}</p>
+          <span class="project-code">{{ p.code }}</span>
+        </div>
+        
+        <div class="card-actions">
+          <button class="btn-view" (click)="viewDetails(p.id)">
+            Ver Detalles
+          </button>
+        </div>
+      </div>
+    }
+  </div>
+</div>
